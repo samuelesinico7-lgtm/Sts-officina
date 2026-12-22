@@ -2,10 +2,14 @@
 import sys, os, glob
 from PIL import Image
 S = sys.argv[1]; N = 144; luce = {47: .8, 74: .3, 75: .72, 92: .7, 93: .3, 94: .35, 95: .75, 114: .7, 115: .3, 116: .3, 117: .7}
-for m, q in (('d', 74), ('m', 70)):
-    h = {int(os.path.basename(f)[:4]): f for f in glob.glob(f'{S}/f{m}/*.png')}; o = f'public/seq/{m}'; os.makedirs(o, exist_ok=True)
+# Se ci sono i fotogrammi resi più nitidi (hd, hm, hm2) si usano quelli.
+def cart(n): h = f"{S}/{n.replace('f', 'h', 1)}"; return h if len(glob.glob(h+'/*.png')) >= len(glob.glob(f'{S}/{n}/*.png')) > 0 else f'{S}/{n}'
+LARG = {'d': 1600, 'm': 810}; FILM = {'d': 1600, 'm': 1080}
+def ridotta(im, w): return im if im.width <= w else im.resize((w, round(im.height*w/im.width/2)*2), Image.LANCZOS)
+for m, q in (('d', 72), ('m', 70)):
+    h = {int(os.path.basename(f)[:4]): f for f in glob.glob(cart(f'f{m}')+'/*.png')}; o = f'public/seq/{m}'; os.makedirs(o, exist_ok=True)
     for i in range(N):
-        k = min(h, key=lambda x: (abs(x-i), x)); im = Image.open(h[k]).convert('RGB')
+        k = min(h, key=lambda x: (abs(x-i), x)); im = ridotta(Image.open(h[k]).convert('RGB'), LARG[m])
         if i in luce: im = Image.blend(Image.new('RGB', im.size, (10, 14, 19)), im, luce[i])
         im.save(f'{o}/{i:03d}.webp', quality=q, method=5)
     print(m, len(h), 'fotogrammi,', sum(os.path.getsize(f) for f in glob.glob(o+'/*.webp'))//1024, 'KB')
@@ -18,12 +22,12 @@ for f in h: Image.open(f).resize((720, 405), Image.LANCZOS).save(f'public/seq/p/
 # Filmato per telefoni e tablet: 288 passi. I mezzi fotogrammi veri stanno in fm2 (nome = 2 x fotogramma); dove mancano si sfuma.
 import subprocess, tempfile
 for m in 'md':
-    t = tempfile.mkdtemp(); h = {int(os.path.basename(f)[:4]): f for f in glob.glob(f'{S}/f{m}/*.png')}; mezzi = {int(os.path.basename(f)[:4]): f for f in glob.glob(f'{S}/f{m}2/*.png')}; veri = 0
+    t = tempfile.mkdtemp(); h = {int(os.path.basename(f)[:4]): f for f in glob.glob(cart(f'f{m}')+'/*.png')}; mezzi = {int(os.path.basename(f)[:4]): f for f in glob.glob(cart(f'f{m}2')+'/*.png')}; veri = 0
     def quadro(i):
-        im = Image.open(h[i]).convert('RGB'); return Image.blend(Image.new('RGB', im.size, (10, 14, 19)), im, luce[i]) if i in luce else im
+        im = ridotta(Image.open(h[i]).convert('RGB'), FILM[m]); return Image.blend(Image.new('RGB', im.size, (10, 14, 19)), im, luce[i]) if i in luce else im
     for i in range(N):
         a = quadro(i); a.save(f'{t}/{2*i:04d}.jpg', quality=96)
-        if 2*i+1 in mezzi: b = Image.open(mezzi[2*i+1]).convert('RGB'); b = Image.blend(Image.new('RGB', b.size, (10, 14, 19)), b, (luce.get(i, 1)+luce.get(i+1, 1))/2); veri += 1
+        if 2*i+1 in mezzi: b = ridotta(Image.open(mezzi[2*i+1]).convert('RGB'), FILM[m]); b = Image.blend(Image.new('RGB', b.size, (10, 14, 19)), b, (luce.get(i, 1)+luce.get(i+1, 1))/2); veri += 1
         elif i+1 < N and i not in (47, 73, 93, 115): b = Image.blend(a, quadro(i+1), .5)
         else: b = a
         b.save(f'{t}/{2*i+1:04d}.jpg', quality=96)
