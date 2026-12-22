@@ -3,14 +3,15 @@ import { SplitText } from 'gsap/SplitText';
 export default function disegno(el: HTMLElement) {
   if (!document.documentElement.classList.contains('mosso')) return;
   const q = <T extends Element>(s: string) => el.querySelector<T>(s)!, t = (s: string) => el.querySelectorAll(s), N = Number(el.dataset.tot), tela = q<HTMLCanvasElement>('[data-tela]'), cx = tela.getContext('2d')!;
+  const lieve = matchMedia('(max-width: 900px), (pointer: coarse)').matches; if (lieve) { tela.width = 720; tela.height = 405; }
   const im: HTMLImageElement[] = []; let visto = -1, quieto = 0; const o = { f: 0 };
   const pronto = (k: number) => im[k]?.complete && im[k].naturalWidth > 0, pieno = (i: number, a: number) => { cx.globalAlpha = a; cx.drawImage(im[i], 0, 0, tela.width, tela.height); };
   const mostra = (fermo = false) => { const f = Math.round(o.f), g = Math.floor(o.f), h = Math.round((o.f - g) * 20) / 20; clearTimeout(quieto); if (!fermo) quieto = window.setTimeout(() => mostra(true), 140);
     // Dissolvenza esatta tra due fotogrammi trasparenti.
-    if (!fermo && h > 0 && h < 1 && pronto(g) && pronto(g + 1)) { if (visto === g + h) return; visto = g + h; cx.clearRect(0, 0, tela.width, tela.height); cx.globalCompositeOperation = 'lighter'; pieno(g, 1 - h); pieno(g + 1, h); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; return; }
+    if (!lieve && !fermo && h > 0 && h < 1 && pronto(g) && pronto(g + 1)) { if (visto === g + h) return; visto = g + h; cx.clearRect(0, 0, tela.width, tela.height); cx.globalCompositeOperation = 'lighter'; pieno(g, 1 - h); pieno(g + 1, h); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; return; }
     let i = -1; for (let d = 0; d < N && i < 0; d++) for (const k of [f - d, f + d]) if (pronto(k)) { i = k; break; } if (i < 0 || i === visto) return; visto = i; cx.clearRect(0, 0, tela.width, tela.height); pieno(i, 1); };
   // I fotogrammi si scaricano solo quando la scena si avvicina.
-  new IntersectionObserver((e, io) => { if (!e.some((x) => x.isIntersecting)) return; io.disconnect(); for (let i = 0; i < N; i++) { const x = im[i] = new Image(); x.onload = () => mostra(); x.src = `${el.dataset.base}${String(i).padStart(3, '0')}.webp`; x.decode?.().catch(() => {}); } }, { rootMargin: '200% 0px' }).observe(el);
+  new IntersectionObserver((e, io) => { if (!e.some((x) => x.isIntersecting)) return; io.disconnect(); for (let i = 0; i < N; i++) { const x = im[i] = new Image(); x.onload = () => mostra(); x.src = `${el.dataset.base}${lieve ? 's/' : ''}${String(i).padStart(3, '0')}.webp`; x.decode?.().catch(() => {}); } }, { rootMargin: '200% 0px' }).observe(el);
   const [a, b] = [...t('[data-frase]')].map((x) => SplitText.create(x, { type: 'lines', mask: 'lines', linesClass: 'rg' }));
   gsap.set(t('[data-tratto], [data-spigolo]'), { strokeDasharray: 1, strokeDashoffset: 1 }); gsap.set(t('[data-frase]')[1], { visibility: 'visible' }); gsap.set(b.lines, { yPercent: 125 });
   gsap.from(a.lines, { yPercent: 118, duration: 1.15, ease: 'power4.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 45%', once: true } });

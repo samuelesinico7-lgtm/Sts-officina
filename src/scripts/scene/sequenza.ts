@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export default function sequenza(el: HTMLElement) {
   if (!document.documentElement.classList.contains('mosso')) return;
+  if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) return filmato(el);
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const tela = q<HTMLCanvasElement>('[data-tela]'), cx = tela.getContext('2d', { alpha: false })!, N = Number(el.dataset.tot), base = el.dataset.base!;
   const fasi = [...el.querySelectorAll<HTMLElement>('[data-fase]')], tasti = [...el.querySelectorAll<HTMLButtonElement>('[data-vai]')], inizi = fasi.map((f) => Number(f.dataset.fase));
@@ -53,4 +54,23 @@ export default function sequenza(el: HTMLElement) {
   });
   tasti.forEach((t, i) => t.addEventListener('click', () => { const r = el.getBoundingClientRect(), p = i ? daF(inizi[i]) + 0.06 : 0.12; scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); }));
   ScrollTrigger.refresh();
+}
+
+/** Telefono e tablet: il filmato parte da solo, si ferma fuori schermo e alla fine torna il titolo. */
+function filmato(el: HTMLElement) {
+  const v = el.querySelector<HTMLVideoElement>('[data-film]')!, avvia = el.querySelector<HTMLButtonElement>('[data-avvia]')!, palco = el.querySelector<HTMLElement>('.palco')!, filo = el.querySelector<HTMLElement>('[data-filo]')!;
+  const fasi = [...el.querySelectorAll<HTMLElement>('[data-fase]')], tasti = [...el.querySelectorAll<HTMLButtonElement>('[data-vai]')], N = Number(el.dataset.tot), inizi = fasi.map((f) => Number(f.dataset.fase) / N);
+  let visto = false, finito = false, giro = 0, ultima = -2, coda = 0;
+  const mostra = (k: number) => { if (k === ultima) return; ultima = k; fasi.forEach((f, i) => f.toggleAttribute('data-ora', i === k)); tasti.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'))); };
+  const passo = () => { giro = 0; if (!v.duration) return; const p = v.currentTime / v.duration; let k = 0; inizi.forEach((x, i) => { if (p >= x) k = i; }); mostra(k); filo.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; if (!v.paused) giro = requestAnimationFrame(passo); };
+  const parti = () => { clearTimeout(coda); v.play().then(() => { avvia.hidden = true; }).catch(() => { if (!palco.classList.contains('gira')) avvia.hidden = false; }); };
+  v.addEventListener('playing', () => { palco.classList.add('pronta', 'gira'); avvia.hidden = true; giro ||= requestAnimationFrame(passo); });
+  v.addEventListener('ended', () => { finito = true; coda = window.setTimeout(() => { palco.classList.remove('gira', 'pronta'); mostra(-1); v.currentTime = 0; avvia.textContent = 'Rivedete la lavorazione'; avvia.hidden = false; }, 2600); });
+  avvia.addEventListener('click', () => { finito = false; v.currentTime = 0; parti(); });
+  tasti.forEach((t, i) => t.addEventListener('click', () => { finito = false; v.currentTime = inizi[i] * v.duration + 0.05; parti(); }));
+  // Con il risparmio energetico iOS non fa partire i filmati da soli: ci riprova al primo tocco.
+  addEventListener('touchend', () => { if (visto && v.paused && !finito) parti(); }, { passive: true, once: true });
+  v.src = `${el.dataset.base}film-${innerWidth / innerHeight < 1 ? 'm' : 'd'}.mp4`; v.preload = 'auto';
+  // Prima si legge il titolo, poi comincia la lavorazione.
+  setTimeout(() => new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (finito) return; if (visto) parti(); else v.pause(); }, { threshold: 0.35 }).observe(palco), 1500);
 }

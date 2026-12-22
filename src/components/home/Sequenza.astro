@@ -5,6 +5,8 @@ import { u } from '../../lib'; import { fasi, FOTOGRAMMI } from '../../data/sts'
   <div class="palco">
     <picture class="fermo"><source media="(max-aspect-ratio: 1/1)" srcset={u('/seq/m/000.webp')} width="675" height="1125" /><img src={u('/seq/d/000.webp')} width="1360" height="765" alt="Una barra d'acciaio grezza nel mandrino di un tornio" fetchpriority="high" /></picture>
     <canvas data-tela aria-hidden="true"></canvas>
+    <video data-film muted playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+    <button type="button" class="btn btn-linea avvia" data-avvia hidden>Guardate la lavorazione</button>
     <div class="ombra"></div>
     <div class="apertura wrap" data-apertura>
       <h1 class="t-xxl"><span><i>Dalla barra</i></span> <span><i>al pezzo.</i></span></h1>
@@ -21,7 +23,7 @@ import { u } from '../../lib'; import { fasi, FOTOGRAMMI } from '../../data/sts'
 </section>
 <style>
   .seq { position: relative; }
-  .palco { position: relative; } canvas, .scala, .ombra { display: none; }
+  .palco { position: relative; } canvas, video, .scala, .ombra { display: none; }
   .fermo img { width: 100%; height: 100svh; object-fit: cover; }
   .apertura { position: absolute; inset: auto 0 auto; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(clamp(2rem, 6svh, 4rem) + var(--sotto)); }
   h1 { font-size: clamp(4rem, min(15.5vw, 27svh), 17rem); } h1 span { display: block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; } h1 i { display: block; font-style: normal; }
@@ -39,5 +41,13 @@ import { u } from '../../lib'; import { fasi, FOTOGRAMMI } from '../../data/sts'
   @media (max-width: 900px) { .sotto { flex-direction: column; align-items: start; } :global(.mosso) .seq { height: 850svh; } h1 { font-size: clamp(3.75rem, min(21.5vw, 17svh), 9rem); } .scala button { font-size: .75rem; } .scala { gap: .5rem !important; } }
   @media (max-height: 480px) { .sotto .lead { display: none; } }
   :global(.mosso) h1 i { animation: sali 1.2s var(--ease) both, stringi 1.6s var(--ease) both; } :global(.mosso) h1 span + span i { animation-delay: .1s; } :global(.mosso) .sotto { animation: affiora .9s .55s var(--ease) both; } :global(.mosso) .fermo { animation: chiarore 1.4s ease both; }
+  /* Con il dito niente scena agganciata allo scroll: è un filmato che parte da solo e lascia scorrere la pagina. */
+  @media (max-width: 900px), (pointer: coarse) {
+    :global(.mosso) .seq { height: auto; } :global(.mosso) .palco { position: relative; } :global(.mosso) canvas { display: none; }
+    :global(.mosso) video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .6s; } :global(.mosso) .pronta video { opacity: 1; }
+    :global(.mosso) .apertura, :global(.mosso) .scala, :global(.mosso) .fasi li { transition: opacity .55s var(--ease), transform .7s var(--ease), visibility 0s .55s; } :global(.mosso) .fasi li { transform: translateY(1.75rem); }
+    :global(.mosso) .gira .apertura { opacity: 0; visibility: hidden; transform: translateY(-1.5rem); } :global(.mosso) .gira .scala, :global(.mosso) .fasi li[data-ora] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .avvia:not([hidden]) { position: absolute; z-index: 3; left: var(--pad); top: calc(var(--nav) + 1rem); }
+  }
   @keyframes sali { from { transform: translateY(108%); } } @keyframes stringi { from { font-stretch: 110%; } } @keyframes affiora { from { opacity: 0; transform: translateY(1.25rem); } } @keyframes chiarore { from { opacity: 0; } }
 </style>
