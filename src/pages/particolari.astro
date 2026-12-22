@@ -18,5 +18,5 @@ import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.a
   .tipi { padding-bottom: clamp(0rem, 7vw, 7rem); } .nota { padding: 2rem 0 var(--sez); }
   .foto { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem) var(--gap); } .foto h2 { grid-column: 1 / -1; } .foto .fot { aspect-ratio: 354 / 210; }
   .set { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; } .set ul { font-weight: 640; font-stretch: 75%; line-height: 1.12; }
-  @media (max-width: 700px) { .tipi { grid-template-columns: 1fr; gap: 1.25rem; padding: 0; } .tipi li:nth-child(even) { translate: none; } .tipi li:first-child { display: flex; } .tipi li:first-child h2 { font-size: var(--t-l); } .foto { grid-template-columns: 1fr; } .set { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .tipi { grid-template-columns: 1fr; gap: 1.25rem; padding: 0; } .tipi li:nth-child(even) { translate: none; } .tipi li:first-child { display: flex; } .tipi li:first-child h2 { font-size: var(--t-l); align-self: flex-start; } .foto { grid-template-columns: 1fr; } .set { grid-template-columns: 1fr; } }
 </style>
