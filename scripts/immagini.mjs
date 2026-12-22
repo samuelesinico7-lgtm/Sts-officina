@@ -3,7 +3,7 @@ import sharp from 'sharp'; import fs from 'node:fs';
 const S = process.argv[2], O = 'public/img', mis = {}; fs.mkdirSync(O, { recursive: true });
 async function salva(nome, img, larg, q = 80) { const b = await img.toBuffer({ resolveWithObject: true }); const l = [...new Set(larg.map((w) => Math.min(w, b.info.width)))]; for (const w of l) await sharp(b.data).resize(w).webp({ quality: q, alphaQuality: 90 }).toFile(`${O}/${nome}-${w}.webp`); mis[nome] = { w: b.info.width, h: b.info.height, l }; }
 const f = (n) => fs.existsSync(`${S}/fd/${n}.png`) ? `${S}/fd/${n}.png` : null;
-for (const [n, k] of Object.entries({ tornitura: '0022', fresatura: '0060', tempra: '0084', rettifica: '0106', lotto: '0143' })) if (f(k)) await salva('fase-' + n, sharp(f(k)).removeAlpha().png(), [700, 1360], 82);
+for (const [n, k] of Object.entries({ tornitura: '0022', fresatura: '0060', tempra: '0084', rettifica: '0106', lotto: ['0143', '0125'].find(f) })) if (f(k)) await salva('fase-' + n, sharp(f(k)).removeAlpha().png(), [700, 1360], 82);
 if (fs.existsSync(`${S}/tp2`)) for (const x of fs.readdirSync(`${S}/tp2`)) if (/^[a-z]+\.png$/.test(x)) {
   // I bordi dell'ombra sfumano, così l'immagine sta su qualsiasi fondo.
   const { width: w } = await sharp(`${S}/tp2/${x}`).metadata(), m = Buffer.from(`<svg width="${w}" height="${w}"><defs><radialGradient id="g"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`);

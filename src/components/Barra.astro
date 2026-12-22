@@ -1,5 +1,5 @@
 ---
-import { u } from '../lib'; import { sts } from '../data/sts'; import Logo from './Logo.astro';
+import { u, ANTEPRIMA } from '../lib'; import { sts } from '../data/sts'; import Logo from './Logo.astro';
 const voci = [['/lavorazioni/', 'Lavorazioni'], ['/particolari/', 'Particolari'], ['/macchine/', 'Macchine'], ['/azienda/', 'Azienda'], ['/contatti/', 'Contatti']];
 const qui = Astro.url.pathname;
 ---
@@ -13,7 +13,7 @@ const qui = Astro.url.pathname;
 </header>
 <div class="menu" id="menu" data-menu inert>
   <nav class="wrap" aria-label="Menu">{voci.map(([h, n], i) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : undefined} style={`--i:${i}`}><span>{n}</span></a>)}</nav>
-  <p class="wrap"><a href={`tel:${sts.telUrl}`}>{sts.tel}</a><a href={`mailto:${sts.email}`}>{sts.email}</a></p>
+  <p class="wrap"><a href={`tel:${sts.telUrl}`}>{sts.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${sts.email}`}>{sts.email}</a></p>
 </div>
 <style>
   .barra { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav); color: var(--ink); view-transition-name: barra; transition: color .35s; }
