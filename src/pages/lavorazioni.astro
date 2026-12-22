@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { trattamenti, rivestimenti } from '../data/sts'; import { u } from '../lib';
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { trattamenti, rivestimenti, protettivi } from '../data/sts'; import { u } from '../lib';
 const cap = [
-  { id: 'tornitura', n: 'Tornitura', i: 'fase-tornitura', alt: 'Un inserto tornisce una barra in rotazione', t: 'Otto torni a controllo numerico lavorano da barra fino a 68 mm e da spezzone fino a 200. Con gli utensili motorizzati si eseguono anche lavorazioni fuori asse, senza spostare il pezzo.', d: [['Da barra', '34–68 mm'], ['Da spezzone', 'fino a 200 mm'], ['Torni', '8']] },
+  { id: 'tornitura', n: 'Tornitura', i: 'fase-tornitura', alt: 'Un inserto tornisce una barra in rotazione', t: 'Otto torni a controllo numerico lavorano da barra fino a 68 mm e da spezzone fino a 200. Con gli utensili motorizzati si eseguono anche lavorazioni fuori asse.', d: [['Da barra', '34–68 mm'], ['Da spezzone', 'fino a 200 mm'], ['Torni', '8']] },
   { id: 'fresatura', n: 'Fresatura', i: 'fase-fresatura', alt: 'Una fresa ricava una sede su un albero', t: 'Quattro centri di lavoro a controllo numerico, tutti con il quarto asse. Il Mori Seiki SV-400 ha anche il quinto.', d: [['Cubo di lavoro più grande', '600 × 430 × 460 mm'], ['Assi', '4 e 5'], ['Centri di lavoro', '4']] },
   { id: 'rettifica', n: 'Rettifica', i: 'fase-rettifica', alt: 'Una mola rettifica un albero temprato, tra le scintille', t: 'Rettifichiamo esterni, interni e senza centri. Sugli esterni lavora anche una Studer S30 a controllo numerico.', d: [['Diametro sulla Studer', 'fino a 120 mm'], ['Tra le punte', '800 mm'], ['Rettificatrici', '4']] },
-  { id: 'lappatura', n: 'Lappatura dei fori', i: 'tipo-cilindri', alt: 'Cilindro in acciaio con foro lappato', t: 'La levigatrice Sunnen ML 2000 finisce i fori di cilindri, dosatori e bussole.', d: [['Diametro del foro', '1,5–101,6 mm'], ['Corsa', '6–170 mm']] },
+  { id: 'lappatura', n: 'Lappatura dei fori', i: 'tipo-cilindri', alt: 'Cilindro in acciaio con foro lappato', t: 'La levigatrice Sunnen ML 2000 leviga e finisce i fori, per esempio quelli di cilindri e dosatori.', d: [['Diametro del foro', '1,5–101,6 mm'], ['Corsa', '6–170 mm']] },
 ];
 ---
 <Base scura titolo="Lavorazioni: tornitura, fresatura, rettifica | S.T.S." descrizione="Tornitura e fresatura CNC, rettifica e lappatura dei fori. Acciai inox e da utensili, con trattamenti termici e superficiali.">
@@ -13,7 +13,7 @@ const cap = [
   <section class="caldo sez"><div class="wrap">
     <h2 class="t-xl" data-titolo>Trattamenti e rivestimenti</h2><p class="lead" data-sale>Lavoriamo acciai inox e acciai da utensili. Dopo la tornitura il pezzo può essere trattato fuori e tornare da noi per la rettifica.</p>
     <div class="barre" data-espandi aria-hidden="true"></div>
-    <div class="due"><div><h3 class="t-m">Trattamenti termici</h3><ul class="righe" data-entra>{trattamenti.map((t) => <li>{t}</li>)}</ul></div><div><h3 class="t-m">Rivestimenti e superfici</h3><ul class="righe" data-entra>{rivestimenti.map((t) => <li>{t}</li>)}</ul></div></div>
+    <div class="due"><div><h3 class="t-m">Trattamenti termici</h3><ul class="righe" data-entra>{trattamenti.map((t) => <li>{t}</li>)}</ul></div><div><h3 class="t-m">Rivestimenti</h3><ul class="righe" data-entra>{rivestimenti.map((t) => <li>{t}</li>)}</ul></div><div><h3 class="t-m">Protettivi ed estetici</h3><ul class="righe" data-entra>{protettivi.map((t) => <li>{t}</li>)}</ul></div></div>
     <p class="muted">La fascia riprende i colori che l'acciaio prende quando si scalda, dal paglierino al blu.</p>
   </div></section>
   <section class="acciaio sez"><div class="wrap altro"><h2 class="t-l" data-titolo>E poi stozzatura, brocciatura, foratura, burattatura e pallinatura</h2><a class="btn" href={u('/macchine/')}>Tutte le macchine</a></div></section>
@@ -23,7 +23,7 @@ const cap = [
   .testa h1 { max-width: 9em; font-size: clamp(3.75rem, 12vw, 12rem); }
   .cap { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; } .cap .fot { height: min(100svh, 62vw); background: var(--notte); } .cap.inv .fot { order: 2; } .cap .ch { background: var(--acciaio); } .ch :global(img) { object-fit: contain; } .cap.inv { grid-template-columns: 1fr 1.45fr; } .txt { padding: 3rem var(--pad); } .txt .lead { margin-top: 1.5rem; max-width: 32rem; }
   dl { margin-top: 2.5rem; } dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; padding: .9rem 0; border-top: 1px solid var(--rule); } dt { color: var(--muted); } dd { font-weight: 640; font-stretch: 75%; }
-  .caldo .lead { max-width: 38rem; margin-top: 1.5rem; } .barre { height: clamp(4rem, 9vw, 9rem); margin: clamp(2.5rem, 5vw, 4.5rem) 0; background: var(--rinvenimento); } .due { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); margin-bottom: 2rem; } .due ul { margin-top: 1.25rem; } .due li { padding: .85rem 0; font-size: 1.1875rem; }
+  .caldo .lead { max-width: 38rem; margin-top: 1.5rem; } .barre { height: clamp(4rem, 9vw, 9rem); margin: clamp(2.5rem, 5vw, 4.5rem) 0; background: var(--rinvenimento); } .due { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 5vw, 5rem); margin-bottom: 2rem; } .due ul { margin-top: 1.25rem; } .due li { padding: .85rem 0; font-size: 1.1875rem; }
   .altro { display: grid; gap: 2rem; justify-items: start; } .altro h2 { max-width: 15em; }
   @media (max-width: 900px) { .cap, .cap.inv { grid-template-columns: 1fr; } .cap.inv .fot { order: 0; } .cap .fot { height: 74vw; } .txt { padding-block: 2rem 5rem; } .due { grid-template-columns: 1fr; } }
 </style>

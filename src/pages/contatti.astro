@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import { sts, mappa, tipi, trattamenti, rivestimenti } from '../data/sts'; import { ANTEPRIMA } from '../lib';
+import Base from '../layouts/Base.astro'; import { sts, mappa, tipi, trattamenti, rivestimenti, protettivi } from '../data/sts'; import { ANTEPRIMA } from '../lib';
 ---
 <Base titolo="Contatti e richiesta di preventivo | S.T.S." descrizione="Preparate la richiesta di preventivo per particolari su disegno. S.T.S., Via Cubi, 36030 Valli del Pasubio (VI), tel. 0445 630369.">
   <section class="testa"><div class="wrap cima"><h1 class="t-xxl" data-titolo>Mandateci il disegno</h1><address><a href={`tel:${sts.telUrl}`} class="t-m">{sts.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${sts.email}`}>{sts.email}</a><p>{sts.nome}<br />{sts.via}, {sts.cap} {sts.citta} ({sts.prov})</p><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a></address></div></section>
@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro'; import { sts, mappa, tipi, trattamenti
       <label>Quantità<input name="quantita" type="number" min="1" inputmode="numeric" placeholder="Es. 500" /></label>
       <label>Diametro massimo, in mm<input name="diametro" type="text" inputmode="decimal" placeholder="Es. 40" /></label>
       <label>Materiale<input name="materiale" type="text" placeholder="Es. acciaio inox" /></label>
-      <label class="tutta">Trattamento<select name="trattamento"><option value="">Nessuno o da definire</option><optgroup label="Trattamenti termici">{trattamenti.map((t) => <option>{t}</option>)}</optgroup><optgroup label="Rivestimenti e superfici">{rivestimenti.map((t) => <option>{t}</option>)}</optgroup></select></label>
+      <label class="tutta">Trattamento<select name="trattamento"><option value="">Nessuno o da definire</option><optgroup label="Trattamenti termici">{trattamenti.map((t) => <option>{t}</option>)}</optgroup><optgroup label="Rivestimenti">{rivestimenti.map((t) => <option>{t}</option>)}</optgroup><optgroup label="Protettivi ed estetici">{protettivi.map((t) => <option>{t}</option>)}</optgroup></select></label>
       <label class="tutta">Note<textarea name="note" rows="4" placeholder="Tolleranze, rettifica, certificati richiesti, consegna"></textarea></label>
       <div class="tutta azioni"><button class="btn" type="submit">Apri l'e-mail</button><button class="btn btn-linea" type="button" data-copia>Copia il testo</button></div>
       <p class="tutta" data-stato role="status"></p>

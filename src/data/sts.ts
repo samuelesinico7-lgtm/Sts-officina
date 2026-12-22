@@ -25,7 +25,8 @@ export const rettifiche = [
 ];
 export const altre = ['Levigatrice Sunnen ML 2000', 'Seghetto automatico Scortegagna', 'Stozzatrice Cams 200, corsa utile 200 mm, con divisore automatico', 'Brocciatrice Varinelli', 'Cinque trapani a colonna Famup', 'Buratto', 'Tornio parallelo', 'Fresatrice universale', 'Lapidello', 'Pallinatrice'];
 export const trattamenti = ['Cementazione', 'Tempra', 'Tempra a induzione', 'Tempra in vuoto', 'Bonifica', 'Ossidazione dura'];
-export const rivestimenti = ['Nichel chimico', 'Teflon', 'Rivestimento PVD', 'Nitrurazione ionica'];
+export const rivestimenti = ['Nichel chimico', 'Teflon', 'Rivestimento PVD', 'Nitrurazione ionica', 'Balinit C', 'Cromatura dura'];
+export const protettivi = ['Anodizzazione', 'Zincatura', 'Brunitura'];
 export const settori = ['Automotive', 'Macchine alimentari', 'Componentistica industriale', 'Elettronica', 'Oleodinamica e pneumatica'];
 export const tipi = [
   { id: 'valvole', n: 'Valvole', alt: 'Cursore di valvola con gole e fori radiali' },
