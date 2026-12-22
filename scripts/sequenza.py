@@ -23,7 +23,7 @@ for m in 'md':
         im = Image.open(h[i]).convert('RGB'); return Image.blend(Image.new('RGB', im.size, (10, 14, 19)), im, luce[i]) if i in luce else im
     for i in range(N):
         a = quadro(i); a.save(f'{t}/{2*i:04d}.jpg', quality=96)
-        if 2*i+1 in mezzi: b = Image.open(mezzi[2*i+1]).convert('RGB'); veri += 1
+        if 2*i+1 in mezzi: b = Image.open(mezzi[2*i+1]).convert('RGB'); b = Image.blend(Image.new('RGB', b.size, (10, 14, 19)), b, (luce.get(i, 1)+luce.get(i+1, 1))/2); veri += 1
         elif i+1 < N and i not in (47, 73, 93, 115): b = Image.blend(a, quadro(i+1), .5)
         else: b = a
         b.save(f'{t}/{2*i+1:04d}.jpg', quality=96)
