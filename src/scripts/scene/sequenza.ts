@@ -6,7 +6,7 @@ export default function sequenza(el: HTMLElement) {
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const tela = q<HTMLCanvasElement>('[data-tela]'), cx = tela.getContext('2d', { alpha: false })!, N = Number(el.dataset.tot), base = el.dataset.base!;
   const fasi = [...el.querySelectorAll<HTMLElement>('[data-fase]')], tasti = [...el.querySelectorAll<HTMLButtonElement>('[data-vai]')], inizi = fasi.map((f) => Number(f.dataset.fase));
-  let tipo = '', blob: (Blob | undefined)[] = [], bmp = new Map<number, ImageBitmap>(), attesa = new Set<number>(), voluto = 0, disegnato = -1, giro = 0;
+  let tipo = '', blob: (Blob | undefined)[] = [], bmp = new Map<number, ImageBitmap>(), attesa = new Set<number>(), voluto = 0, disegnato = -1, giro = 0, posto = 0, quieto = 0;
   const stringa = (i: number) => `${base}${tipo}/${String(i).padStart(3, '0')}.webp`;
 
   function carica() {
@@ -28,9 +28,10 @@ export default function sequenza(el: HTMLElement) {
   const vicino = (ha: (i: number) => boolean) => { for (let d = 0; d < N; d++) { if (voluto - d >= 0 && ha(voluto - d)) return voluto - d; if (voluto + d < N && ha(voluto + d)) return voluto + d; } return -1; };
   function mostra() {
     const c = vicino((i) => !!blob[i]); if (c >= 0) decodifica(c); for (let d = 1; d < 5; d++) { decodifica(voluto + d); decodifica(voluto - d); }
-    const i = vicino((k) => bmp.has(k)); if (i < 0 || i === disegnato) return; const b = bmp.get(i)!, W = tela.width, H = tela.height, s = Math.max(W / b.width, H / b.height), w = b.width * s, h = b.height * s;
+    const g = Math.floor(posto), k = Math.round((posto - g) * 20) / 20, due = k > 0 && k < 1 && bmp.has(g) && bmp.has(g + 1), i = due ? g : vicino((x) => bmp.has(x)), segno = due ? g + k : i; if (i < 0 || segno === disegnato) return; const b = bmp.get(i)!, W = tela.width, H = tela.height, s = Math.max(W / b.width, H / b.height), w = b.width * s, h = b.height * s;
     // Sugli schermi bassi e larghi si tiene la parte alta, dove sta il pezzo.
-    cx.drawImage(b, (W - w) / 2, (H - h) * 0.3, w, h); disegnato = i;
+    // Tra due fotogrammi si sfuma; quando lo scroll si ferma resta quello più vicino, nitido.
+    cx.globalAlpha = 1; cx.drawImage(b, (W - w) / 2, (H - h) * 0.3, w, h); if (due) { cx.globalAlpha = k; cx.drawImage(bmp.get(g + 1)!, (W - w) / 2, (H - h) * 0.3, w, h); } disegnato = segno;
   }
   function misura() {
     const r = Math.min(devicePixelRatio || 1, 1.5), t = innerWidth / innerHeight < 1 ? 'm' : 'd'; const w = Math.round(tela.clientWidth * r), h = Math.round(tela.clientHeight * r);
@@ -43,7 +44,7 @@ export default function sequenza(el: HTMLElement) {
   // Il primo tratto tiene ferma la barra, l'ultimo tiene fermo il lotto finito.
   const A = 0.05, Z = 0.95, daF = (f: number) => A + (f / (N - 1)) * (Z - A), o = { f: 0 };
   const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
-  const segna = () => { voluto = Math.round(o.f); mostra(); let k = -1; inizi.forEach((f, i) => { if (tl.progress() >= daF(f) + 0.02) k = i; }); tasti.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'))); };
+  const segna = () => { posto = o.f; voluto = Math.round(o.f); mostra(); clearTimeout(quieto); quieto = window.setTimeout(() => { posto = voluto; mostra(); }, 140); let k = -1; inizi.forEach((f, i) => { if (tl.progress() >= daF(f) + 0.02) k = i; }); tasti.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'))); };
   tl.to(o, { f: N - 1, duration: Z - A, onUpdate: segna }, A).to({}, { duration: 1 - Z }, Z);
   tl.to(q('[data-apertura]'), { autoAlpha: 0, yPercent: -8, duration: 0.035 }, 0.025).to(q('[data-scala]'), { autoAlpha: 1, duration: 0.03 }, 0.06).to(q('[data-filo]'), { clipPath: 'inset(0 0% 0 0)', duration: Z - A }, A);
   fasi.forEach((f, i) => {
