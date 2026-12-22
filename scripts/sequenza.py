@@ -9,3 +9,7 @@ for m, q in (('d', 74), ('m', 70)):
         if i in luce: im = Image.blend(Image.new('RGB', im.size, (10, 14, 19)), im, luce[i])
         im.save(f'{o}/{i:03d}.webp', quality=q, method=5)
     print(m, len(h), 'fotogrammi,', sum(os.path.getsize(f) for f in glob.glob(o+'/*.webp'))//1024, 'KB')
+# Dal disegno al pezzo: 36 fotogrammi trasparenti -> public/seq/p
+h = sorted(glob.glob(f'{S}/dis/*.png')); os.makedirs('public/seq/p', exist_ok=True)
+for f in h: Image.open(f).save(f'public/seq/p/{int(os.path.basename(f)[:4]):03d}.webp', quality=76, alpha_quality=85, method=5)
+print('p', len(h), 'fotogrammi,', sum(os.path.getsize(f) for f in glob.glob('public/seq/p/*.webp'))//1024, 'KB')

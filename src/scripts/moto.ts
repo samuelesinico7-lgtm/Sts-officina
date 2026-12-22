@@ -44,6 +44,20 @@ function comuni() {
     const img = el.querySelector('img'); const q = Number(el.dataset.par) || 7;
     if (img) gsap.fromTo(img, { yPercent: -q, scale: 1 + (q * 2.2) / 100 }, { yPercent: q, scale: 1 + (q * 2.2) / 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
+  // Le fotografie si scoprono dal basso.
+  for (const el of tutti('figure .fot')) gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: el.parentElement, start: 'top 82%', once: true } });
+  for (const el of tutti('[data-lato]')) gsap.fromTo(el, { clipPath: el.dataset.lato === 'd' ? 'inset(0% 0% 0% 60%)' : 'inset(0% 60% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 25%', scrub: 0.5 } });
+  // Un'immagine piccola che si apre fino a riempire lo schermo.
+  for (const el of tutti('[data-apre]')) gsap.fromTo(el, { clipPath: 'inset(34% 30% 26% 30%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 5%', scrub: 0.5 } });
+  // Pezzi che ruotano e si avvicinano con lo scroll.
+  for (const el of tutti('[data-gira] img')) gsap.fromTo(el, { rotate: 14, scale: 0.78 }, { rotate: -5, scale: 1.02, ease: 'none', scrollTrigger: { trigger: el.closest('li') ?? el.parentElement, start: 'top bottom', end: 'bottom 25%', scrub: 0.6 } });
+  // Numeri che salgono fino al valore, dentro il loro testo.
+  for (const el of tutti('[data-conta]')) {
+    const testo = el.textContent!, o = { k: 0 }, scrivi = () => { el.textContent = o.k >= 1 ? testo : testo.replace(/\d+(,\d+)?/g, (n, d) => { const v = parseFloat(n.replace(',', '.')) * o.k; return v.toFixed(d ? d.length - 1 : 0).replace('.', ','); }); };
+    gsap.to(o, { k: 1, duration: 1.5, ease: 'power2.out', onUpdate: scrivi, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  }
+  // Una riga di calore che avanza lungo l'elenco.
+  for (const el of tutti('[data-calore]')) gsap.fromTo(el, { '--c': 0 }, { '--c': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'bottom 55%', scrub: 0.4 } });
   // Elementi che scorrono a velocità diversa dalla pagina.
   for (const el of tutti('[data-deriva]')) gsap.fromTo(el, { y: () => Number(el.dataset.deriva) }, { y: () => -Number(el.dataset.deriva), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
 }

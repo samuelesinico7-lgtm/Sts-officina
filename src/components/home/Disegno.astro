@@ -1,0 +1,43 @@
+---
+// Il disegno tecnico si traccia, diventa acciaio e si gira. Il profilo è lo stesso del pezzo renderizzato: 1 unità 3D = 100 unità SVG.
+import { u } from '../../lib';
+const P: [number, number][] = [[0, 50], [12, 62], [130, 62], [130, 50], [146, 50], [146, 80], [245, 80], [245, 141], [250, 146], [298, 146], [303, 141], [303, 80], [317, 80], [317, 92], [495, 92], [495, 78], [510, 78], [510, 66], [628, 66], [640, 54]];
+const su = P.map(([x, r]) => `${x} ${-r}`).join('L'), giu = [...P].reverse().map(([x, r]) => `${x} ${r}`).join('L');
+const xs = [...new Set(P.map((p) => p[0]))].filter((x) => x > 0 && x < 640), spigoli = xs.map((x) => { const r = Math.min(...P.filter((p) => p[0] === x).map((p) => p[1])), R = Math.max(...P.filter((p) => p[0] === x).map((p) => p[1])); return `M${x} ${-R}V${R}` + (r ? '' : ''); });
+const fr = (x: number, y: number, dx: number, dy: number) => `M${x} ${y}l${dx * 9 - dy * 2.6} ${dy * 9 - dx * 2.6}l${dy * 5.2} ${dx * 5.2}z`;
+---
+<section class="dis" data-scena="disegno" data-base={u('/seq/p/')} data-tot="36">
+  <div class="palco">
+    <div class="carta" data-carta></div>
+    <h2 class="wrap t-xl frasi"><span data-frase>Voi portate il disegno.</span> <span data-frase>Noi produciamo il particolare.</span></h2>
+    <div class="banco" data-banco>
+      <svg viewBox="-70 -219.4 780 438.8" aria-hidden="true" data-svg>
+        <path class="asse" d="M-40 0H684" data-sfuma />
+        <path class="tr" d={`M${su}L${giu}Z`} pathLength="1" data-tratto />
+        {spigoli.map((d) => <path class="tr fine" d={d} pathLength="1" data-spigolo />)}
+        <g class="cel" data-sfuma><path d="M352 -92V-62H460V-92M520 -30H636L645 -40M520 30H636L645 40M520 -30V30M245 -113.5H303M245 -90.5H303M245 113.5H303M245 90.5H303" /></g>
+        <g class="quota larga" data-quota><path d="M0 60V196M640 64V196M0 188H640" /><path class="fr" d={fr(0, 188, 1, 0) + fr(640, 188, -1, 0)} /><text x="320" y="180">128</text></g>
+        <g class="quota" data-quota><path d="M317 -100V-150M495 -100V-150M317 -142H495" /><path class="fr" d={fr(317, -142, 1, 0) + fr(495, -142, -1, 0)} /><text x="406" y="-150">35,6</text></g>
+        <g class="quota larga" data-quota><path d="M240 -146H-36M240 146H-36M-28 -146V146" /><path class="fr" d={fr(-28, -146, 0, 1) + fr(-28, 146, 0, -1)} /><text transform="translate(-36 0) rotate(-90)">Ø 58,4</text></g>
+        <g class="quota" data-quota><path d="M440 -92V92" /><path class="fr" d={fr(440, -92, 0, 1) + fr(440, 92, 0, -1)} /><text transform="translate(431 42) rotate(-90)">Ø 36,8</text></g>
+        <g class="quota" data-quota><path d="M596 -66V66" /><path class="fr" d={fr(596, -66, 0, 1) + fr(596, 66, 0, -1)} /><text transform="translate(587 0) rotate(-90)">Ø 26,4</text></g>
+      </svg>
+      <img class="posa" src={u('/seq/p/035.webp')} width="1360" height="765" alt="" loading="lazy" />
+      <canvas width="1360" height="765" data-tela aria-hidden="true"></canvas>
+      <div class="lama" data-lama></div>
+    </div>
+    <p class="wrap lead fondo" data-fine>Un pezzo singolo o un gruppo montato. Se il disegno è ancora da fare, lo progettiamo con voi e scegliamo insieme il materiale.</p>
+  </div>
+</section>
+<style>
+  .dis { background: var(--carta); } .palco { position: relative; padding-block: var(--sez); } .frasi span { display: block; } .banco { position: relative; margin-block: 2rem; } svg { width: 100%; overflow: visible; } canvas, .lama { display: none; } .fondo { max-width: var(--max); } .fondo { text-wrap: balance; }
+  .carta { position: absolute; inset: 0; background: linear-gradient(rgb(53 80 154 / .1) 1px, transparent 1px) 0 0 / 100% 2.5rem, linear-gradient(90deg, rgb(53 80 154 / .1) 1px, transparent 1px) 0 0 / 2.5rem 100%; }
+  path { fill: none; stroke: #1d3f8f; vector-effect: non-scaling-stroke; } .tr { stroke-width: 1.7; stroke-linejoin: round; vector-effect: none; } .fine { stroke-width: 1; } .asse { stroke-width: 1; stroke-dasharray: 18 5 4 5; } .cel path { stroke-width: 1.2; stroke-dasharray: 6 4; } .quota path { stroke-width: 1; stroke: var(--porpora); } .quota .fr { fill: var(--porpora); stroke: none; } text { font: 600 15px var(--font); fill: var(--porpora); text-anchor: middle; paint-order: stroke; stroke: var(--carta); stroke-width: 5px; }
+  :global(.mosso) .dis { height: 480svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; } :global(.mosso) .posa { display: none; }
+  :global(.mosso) .frasi { position: absolute; inset: calc(var(--nav) + clamp(1.25rem, 5svh, 3.5rem)) 0 auto; z-index: 2; } :global(.mosso) .frasi span { display: block; } :global(.mosso) .frasi span + span { position: absolute; inset: 0 var(--pad) auto; visibility: hidden; }
+  :global(.mosso) .banco { position: absolute; margin: 0; width: min(100vw, calc((100svh - 13rem) * 1.7778), 88rem); aspect-ratio: 16 / 9; left: 50%; top: calc(53% + 2.5rem); translate: -50% -50%; } :global(.mosso) svg, :global(.mosso) canvas { position: absolute; inset: 0; width: 100%; height: 100%; } :global(.mosso) canvas { display: block; clip-path: inset(0 100% 0 0); }
+  :global(.mosso) .lama { display: block; position: absolute; inset: 4% auto 4% 0; width: 3px; margin-left: -1px; background: linear-gradient(#dcb765, #b8792f 26%, #8a4a63 52%, #5a4a94 74%, #3a62b8); opacity: 0; box-shadow: 0 0 2.5rem .4rem rgb(220 150 70 / .45); }
+  :global(.mosso) .fondo { position: absolute; inset: auto 0 calc(clamp(1.75rem, 6svh, 3.5rem) + var(--sotto)); z-index: 2; visibility: hidden; } @media (min-width: 901px) { .fondo { padding-right: 52%; } }
+  @media (max-width: 900px) { :global(.mosso) .banco { width: 113vw; top: 54%; } .tr { stroke-width: 3.4; } .fine { stroke-width: 2; } text { font-size: 24px; stroke-width: 7px; } .larga { display: none; } }
+  @media (max-height: 520px) { .frasi { font-size: 2.5rem; } :global(.mosso) .banco { width: calc((100svh - 6rem) * 1.7778); top: 58%; } }
+</style>

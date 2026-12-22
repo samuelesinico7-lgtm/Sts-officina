@@ -10,6 +10,6 @@ import { u } from '../../lib'; import { tipi } from '../../data/sts'; import Fot
 <style>
   .palco { padding-block: clamp(4.5rem, 9svh, 7rem) clamp(3rem, 7svh, 5rem); overflow: hidden; } .capo { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; }
   .nastro { display: flex; gap: clamp(.5rem, 2vw, 2rem); padding: 0 var(--pad); margin-top: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; } .nastro::-webkit-scrollbar { display: none; }
-  li { flex: none; width: min(78vw, 34rem, 62svh); scroll-snap-align: start; } a { display: block; text-decoration: none; } li :global(img) { transition: transform .9s var(--ease); } li span { display: block; font-weight: 640; font-stretch: 75%; line-height: .95; } @media (hover: hover) { li a:hover :global(img) { transform: scale(1.06) rotate(-2deg); } }
-  @media (min-width: 901px) and (min-height: 560px) { :global(.mosso) .palco { height: 100svh; display: flex; flex-direction: column; justify-content: center; } :global(.mosso) .nastro { overflow: visible; width: max-content; } }
+  li { flex: none; width: min(78vw, 34rem, 62svh); scroll-snap-align: start; } a { display: block; text-decoration: none; } li span { display: block; font-weight: 640; font-stretch: 75%; line-height: .95; }
+  @media (min-height: 560px) { :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; } :global(.mosso) .nastro { overflow: visible; width: max-content; } }
 </style>

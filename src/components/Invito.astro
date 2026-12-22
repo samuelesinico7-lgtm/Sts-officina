@@ -1,7 +1,7 @@
 ---
 import { u, ANTEPRIMA } from '../lib'; import { sts } from '../data/sts'; import Foto from './Foto.astro';
 ---
-<section class="inv notte"><div class="fondo" data-par="8"><Foto n="lotto-vicino" alt="" sizes="100vw" /></div>
+<section class="inv notte"><div class="fondo" data-apre data-par="8"><Foto n="lotto-vicino" alt="" sizes="100vw" /></div>
   <div class="wrap"><h2 class="t-xxl" data-titolo>Avete un disegno?</h2><div data-sale><p class="lead">Scriveteci diametro, materiale e quantità. Il disegno potete allegarlo all'e-mail.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Preparate la richiesta</a><a class="btn btn-linea" href={`tel:${sts.telUrl}`}>{sts.tel}</a></div></div></div>
 </section>
 <style>

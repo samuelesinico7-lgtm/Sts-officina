@@ -10,7 +10,9 @@ export default function diametro(el: HTMLElement) {
   r.addEventListener('input', agg); agg();
   if (!document.documentElement.classList.contains('mosso')) return;
   gsap.from(anelli.reverse(), { scale: 0, opacity: 0, transformOrigin: '50% 50%', svgOrigin: '0 0', stagger: 0.09, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: el.querySelector('svg'), start: 'top 78%', once: true } });
-  // Il cursore parte da solo, finché non lo tocca qualcuno.
-  const o = { d: 6 }, auto = gsap.to(o, { d: 40, duration: 1.8, delay: 0.5, ease: 'power2.inOut', scrollTrigger: { trigger: el.querySelector('svg'), start: 'top 78%', once: true }, onUpdate: () => { r.value = String(Math.round(o.d)); agg(); } });
-  ['pointerdown', 'keydown'].forEach((x) => r.addEventListener(x, () => auto.kill(), { once: true }));
+  // In home lo scroll porta il cursore dal pezzo più piccolo al più grande e ritorno; altrove parte da solo. Si ferma appena qualcuno lo tocca.
+  const o = { d: 6 }, su = () => { r.value = String(Math.round(o.d)); agg(); }, svg = el.querySelector('svg'), capo = !!el.querySelector('h1');
+  const auto = capo ? gsap.to(o, { d: 40, duration: 1.8, delay: 0.5, ease: 'power2.inOut', scrollTrigger: { trigger: svg, start: 'top 78%', once: true }, onUpdate: su })
+    : gsap.timeline({ defaults: { ease: 'none' }, onUpdate: su, scrollTrigger: { trigger: svg, start: 'top 80%', end: 'bottom 12%', scrub: 0.5 } }).to(o, { d: 200, duration: 0.62 }).to(o, { d: 40, duration: 0.38 });
+  ['pointerdown', 'keydown'].forEach((x) => r.addEventListener(x, () => { auto.scrollTrigger?.kill(); auto.kill(); }, { once: true }));
 }

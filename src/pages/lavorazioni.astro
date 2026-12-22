@@ -9,10 +9,10 @@ const cap = [
 ---
 <Base scura titolo="Lavorazioni: tornitura, fresatura, rettifica | S.T.S." descrizione="Tornitura e fresatura CNC, rettifica e lappatura dei fori. Acciai inox e da utensili, con trattamenti termici e superficiali.">
   <section class="testa notte"><div class="wrap"><h1 class="t-xxl" data-titolo>Tutto il lavoro, un solo fornitore</h1><p class="lead" data-sale=".25">Torniamo, fresiamo e rettifichiamo in officina. Trattamenti e rivestimenti li seguiamo noi, con fornitori qualificati. A voi arriva il pezzo finito.</p></div></section>
-  {cap.map((c, i) => <section class:list={['cap notte', { inv: i % 2 }]} id={c.id}><div class:list={['fot', { ch: c.i.startsWith('tipo') }]} data-par={c.i.startsWith('tipo') ? '2' : '6'}><Foto n={c.i} alt={c.alt} sizes="(max-width: 900px) 100vw, 60vw" subito={i === 0} /></div><div class="txt"><h2 class="t-xl" data-titolo>{c.n}</h2><p class="lead" data-sale>{c.t}</p><dl data-entra>{c.d.map(([k, v]) => <div><dt>{k}</dt><dd class="t-m num">{v}</dd></div>)}</dl></div></section>)}
+  {cap.map((c, i) => <section class:list={['cap notte', { inv: i % 2 }]} id={c.id}><div class:list={['fot', { ch: c.i.startsWith('tipo') }]} data-gira={c.i.startsWith('tipo') ? '' : undefined} data-par={c.i.startsWith('tipo') ? undefined : '6'} data-lato={i % 2 ? 'd' : 's'}><Foto n={c.i} alt={c.alt} sizes="(max-width: 900px) 100vw, 60vw" subito={i === 0} /></div><div class="txt"><h2 class="t-xl" data-titolo>{c.n}</h2><p class="lead" data-sale>{c.t}</p><dl data-entra>{c.d.map(([k, v]) => <div><dt>{k}</dt><dd class="t-m num" data-conta>{v}</dd></div>)}</dl></div></section>)}
   <section class="caldo sez"><div class="wrap">
     <h2 class="t-xl" data-titolo>Trattamenti e rivestimenti</h2><p class="lead" data-sale>Lavoriamo acciai inox e acciai da utensili. Dopo la tornitura il pezzo può essere trattato fuori e tornare da noi per la rettifica.</p>
-    <div class="barre" aria-hidden="true"></div>
+    <div class="barre" data-espandi aria-hidden="true"></div>
     <div class="due"><div><h3 class="t-m">Trattamenti termici</h3><ul class="righe" data-entra>{trattamenti.map((t) => <li>{t}</li>)}</ul></div><div><h3 class="t-m">Rivestimenti e superfici</h3><ul class="righe" data-entra>{rivestimenti.map((t) => <li>{t}</li>)}</ul></div></div>
     <p class="muted">La fascia riprende i colori che l'acciaio prende quando si scalda, dal paglierino al blu.</p>
   </div></section>

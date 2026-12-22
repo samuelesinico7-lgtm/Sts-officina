@@ -1,0 +1,36 @@
+---
+// Tre pannelli che si sovrappongono: calibro, percorso del materiale, campionamento.
+const pr = 'M0 -8L2 -10H21V-8H23V-13H39V-23H48V-13H51V-15H79V-12.5H82V-10.5H100V10.5H82V12.5H79V15H51V13H48V23H39V13H23V8H21V10H2L0 8Z';
+const scelti = [7, 18, 24, 31, 46, 53, 62, 75, 89, 90];
+---
+<section class="carte" data-scena="carte" aria-labelledby="t-carte">
+  <h2 class="sr" id="t-carte">Ogni pezzo con le sue carte</h2>
+  <article class="pan acciaio" data-pan><div class="wrap dentro">
+    <div class="tx"><h3 class="t-xl" data-titolo>Misurato</h3><p class="lead" data-sale>Su richiesta forniamo la documentazione dei controlli eseguiti.</p></div>
+    <svg viewBox="0 0 420 330" aria-hidden="true" data-calibro><defs><linearGradient id="ac" x1="0" x2="1" y2="1"><stop stop-color="#f7f8f9" /><stop offset=".45" stop-color="#9aa4ae" /><stop offset=".6" stop-color="#e6e9ec" /><stop offset="1" stop-color="#6d7882" /></linearGradient></defs>
+      <g data-tondo><circle cx="190" cy="222" r="70" fill="url(#ac)" /><circle cx="190" cy="222" r="26" fill="#e4e7ea" /></g>
+      <path d="M8 62H412V96H8z" fill="#c3cad1" /><path d={Array.from({ length: 41 }, (_, i) => `M${120 + i * 7} 96v${i % 5 ? -8 : -15}`).join('')} stroke="#11161b" stroke-width="1.2" /><path d="M8 48H120V262L104 290V130L8 110z" fill="#39434c" />
+      <g data-ganascia><path d="M260 48H384V110L276 130V290L260 262z" fill="#11161b" /><rect x="282" y="58" width="90" height="36" rx="3" fill="#dfe6d8" /><text x="327" y="84" data-lettura>40,00</text></g></svg>
+  </div></article>
+  <article class="pan notte" data-pan><div class="wrap dentro">
+    <div class="tx"><h3 class="t-xl" data-titolo>Rintracciabile</h3><p class="lead" data-sale>Alleghiamo i certificati dei materiali e delle lavorazioni.</p></div>
+    <svg viewBox="0 0 420 330" aria-hidden="true" data-percorso><defs><linearGradient id="ri" x1="0" x2="1" gradientUnits="userSpaceOnUse" y2="0"><stop stop-color="#dcb765" /></linearGradient><linearGradient id="rp" gradientUnits="userSpaceOnUse" x1="60" x2="360" y1="50" y2="280"><stop stop-color="#e3bd68" /><stop offset=".35" stop-color="#c4833a" /><stop offset=".6" stop-color="#a65c78" /><stop offset="1" stop-color="#5f86e0" /></linearGradient></defs>
+      <path class="base" d="M95 58H300a52 52 0 0 1 0 104H120a56 56 0 0 0 0 112H300" /><path class="via" d="M95 58H300a52 52 0 0 1 0 104H120a56 56 0 0 0 0 112H300" pathLength="1" data-via />
+      <g data-nodo><g transform="translate(20 30)"><path class="pz" d="M10 0H92V56H10z" /><ellipse class="pz" cx="92" cy="28" rx="11" ry="28" /><path class="pz" d="M10 0a11 28 0 0 0 0 56" /></g></g>
+      <g data-nodo><g transform="translate(150 162) scale(1.3)"><path class="pz" vector-effect="non-scaling-stroke" d={pr} /></g></g>
+      <g data-nodo><g transform="translate(296 216)"><path class="pz" d="M0 0H62L88 26V112H0z" /><path class="pz" d="M62 0V26H88" /><path class="rg-c" d="M14 44H70M14 58H70M14 72H50" /><path class="ok" d="M50 90l10 10 18-22" pathLength="1" data-ok /></g></g></svg>
+  </div></article>
+  <article class="pan carta" data-pan><div class="wrap dentro">
+    <div class="tx"><h3 class="t-xl" data-titolo>Campionato</h3><p class="lead" data-sale>Eseguiamo piani di campionamento per singoli particolari o per famiglie di prodotto.</p></div>
+    <svg viewBox="0 0 420 330" aria-hidden="true" data-campioni><g transform="translate(52 10)">{Array.from({ length: 100 }, (_, i) => <g transform={`translate(${(i % 10) * 35 + 0} ${Math.floor(i / 10) * 34 + 3})`}><path class:list={['es', { si: scelti.includes(i) }]} fill-rule="evenodd" d="M0 -13L11.3 -6.5V6.5L0 13L-11.3 6.5V-6.5ZM5.5 0A5.5 5.5 0 1 0 -5.5 0A5.5 5.5 0 1 0 5.5 0Z" /></g>)}</g></svg>
+  </div></article>
+</section>
+<style>
+  .pan { position: relative; overflow: hidden; } .dentro { min-height: min(100svh, 60rem); display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding-block: calc(var(--nav) + 2rem) calc(2rem + var(--sotto)); } .lead { max-width: 28rem; margin-top: 1.5rem; } .carta { background: var(--carta); }
+  svg { width: 100%; max-height: 72svh; overflow: visible; } text { font: 640 24px var(--font); fill: #11161b; text-anchor: middle; font-variant-numeric: tabular-nums; } .t-xl { font-size: clamp(3.25rem, 8vw, 8.25rem); }
+  .base, .via { fill: none; stroke: #2a333c; stroke-width: 5; } .via { stroke: url(#rp); stroke-width: 6; } .pz { fill: #0b1015; stroke: #f2f4f6; stroke-width: 2.5; stroke-linejoin: round; } .rg-c { stroke: #a3adb7; stroke-width: 3; } .ok { fill: none; stroke: #7ea0f0; stroke-width: 6; }
+  .es { fill: #b4bcc4; } .si { fill: var(--porpora); transform: scale(1.35); }
+  :global(.mosso) .pan { position: sticky; top: 0; height: 100svh; margin-bottom: 55svh; } :global(.mosso) .carte { background: var(--carta); } :global(.mosso) .dentro { height: 100%; min-height: 0; transform-origin: 50% 0; }
+  @media (max-width: 900px) { .dentro { grid-template-columns: 1fr; align-content: space-evenly; } svg { max-height: 46svh; } }
+  @media (max-width: 900px) and (max-height: 520px) { .dentro { grid-template-columns: 1fr 1fr; } }
+</style>
