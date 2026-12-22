@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro';
+---
+<Base scura titolo="Azienda: officina meccanica a Valli del Pasubio | S.T.S." descrizione="S.T.S. produce minuterie metalliche di precisione e gruppi montati per conto terzi a Valli del Pasubio, in provincia di Vicenza.">
+  <section class="testa notte"><div class="wrap apre"><h1 class="t-xxl" data-titolo>Meccanica di precisione, ai piedi del Pasubio</h1><figure data-sale=".3"><div class="fot"><Foto n="sede" alt="La sede di S.T.S. tra gli alberi, a Valli del Pasubio" sizes="(max-width: 900px) 90vw, 32vw" subito /></div><figcaption>La sede, a Valli del Pasubio.</figcaption></figure></div></section>
+  <section class="sez wrap dico"><p data-parole>S.T.S. produce minuterie metalliche di precisione e gruppi montati per conto terzi. Tornitura, fresatura e rettifica si fanno qui, a Valli del Pasubio.</p></section>
+  <section class="acciaio sez"><div class="wrap modo"><h2 class="t-xl" data-titolo>Come lavoriamo con voi</h2><ul class="righe" data-entra>
+    <li><h3 class="t-m">Il progetto</h3><p>Partiamo dal vostro disegno. Se il particolare è ancora da definire, vi aiutiamo a svilupparlo e a scegliere il materiale.</p></li>
+    <li><h3 class="t-m">La produzione</h3><p>Le lavorazioni meccaniche sono interne. Per trattamenti termici e superficiali ci affidiamo a una rete di fornitori qualificati.</p></li>
+    <li><h3 class="t-m">I controlli</h3><p>Su richiesta consegniamo la documentazione dei controlli e i certificati di materiali e lavorazioni.</p></li>
+    <li><h3 class="t-m">La consegna</h3><p>Lavoriamo per accorciare i tempi e rispettare le date concordate.</p></li></ul></div></section>
+  <section class="notte sez"><div class="wrap inv"><h2 class="t-xl" data-titolo>Investiamo in macchine e strumenti di misura</h2><p class="lead" data-sale>L'aggiornamento di macchine e strumenti ci permette di tenere competitivi anche i costi.</p><div class="tre"><figure><div class="fot" data-par="4"><Foto n="mori" alt="Tornio Mori Seiki in officina" sizes="(max-width: 900px) 90vw, 30vw" /></div><figcaption>Tornio Mori Seiki SL-15.</figcaption></figure><figure><div class="fot" data-par="4"><Foto n="biglia" alt="Tornio Biglia con lo sportello aperto" sizes="(max-width: 900px) 90vw, 30vw" /></div><figcaption>Tornio Biglia.</figcaption></figure><figure><div class="fot" data-par="4"><Foto n="centro" alt="Centro di lavoro Mori Seiki" sizes="(max-width: 900px) 90vw, 30vw" /></div><figcaption>Centro di lavoro Mori Seiki SV-400.</figcaption></figure></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .apre { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); align-items: end; } h1 { font-size: clamp(3.75rem, 9.6vw, 10rem); } .apre .fot { aspect-ratio: 354 / 190; }
+  .dico p { font-weight: 640; font-stretch: 75%; line-height: 1; max-width: 21em; font-size: clamp(2.5rem, 6.2vw, 6.25rem); }
+  .modo .righe { margin-top: clamp(2.5rem, 5vw, 5rem); } .modo li { display: grid; grid-template-columns: 1fr 1.4fr; gap: .5rem var(--gap); padding: clamp(1.5rem, 2.6vw, 2.5rem) 0; } .modo p { max-width: 36rem; }
+  .inv h2 { max-width: 9em; } .inv .lead { max-width: 32rem; margin: 1.5rem 0 3rem; } .tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--gap); } .tre .fot { aspect-ratio: 4 / 3; }
+  @media (max-width: 760px) { .modo li { grid-template-columns: 1fr; } .apre, .tre { grid-template-columns: 1fr; } }
+</style>

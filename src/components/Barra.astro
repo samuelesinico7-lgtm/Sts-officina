@@ -1,0 +1,38 @@
+---
+import { u } from '../lib'; import { sts } from '../data/sts'; import Logo from './Logo.astro';
+const voci = [['/lavorazioni/', 'Lavorazioni'], ['/particolari/', 'Particolari'], ['/macchine/', 'Macchine'], ['/azienda/', 'Azienda'], ['/contatti/', 'Contatti']];
+const qui = Astro.url.pathname;
+---
+<header class="barra" data-barra>
+  <div class="wrap">
+    <a class="casa" href={u('/')} aria-label="S.T.S., pagina iniziale"><Logo /></a>
+    <nav class="voci" aria-label="Principale">{voci.map(([h, n]) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : undefined}>{n}</a>)}</nav>
+    <a class="tel" href={`tel:${sts.telUrl}`}>{sts.tel}</a>
+    <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" data-menu inert>
+  <nav class="wrap" aria-label="Menu">{voci.map(([h, n], i) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : undefined} style={`--i:${i}`}><span>{n}</span></a>)}</nav>
+  <p class="wrap"><a href={`tel:${sts.telUrl}`}>{sts.tel}</a><a href={`mailto:${sts.email}`}>{sts.email}</a></p>
+</div>
+<style>
+  .barra { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav); color: var(--ink); view-transition-name: barra; transition: color .35s; }
+  .barra::before { content: ''; position: absolute; inset: 0; background: rgb(244 245 246 / .92); backdrop-filter: blur(14px); transition: opacity .35s; }
+  .barra:global(.scura) { color: #fff; } .barra:global(.scura)::before { background: rgb(11 16 21 / .9); } .barra:global(.nuda)::before { opacity: 0; }
+  .barra .wrap { position: relative; height: 100%; display: flex; align-items: center; gap: 2.25rem; }
+  .casa { margin-right: auto; padding: .5rem 0; } .casa :global(svg) { height: 1.75rem; width: auto; display: block; }
+  .voci { display: flex; gap: 1.9rem; }
+  .voci a, .tel { text-decoration: none; font-size: .9375rem; font-weight: 520; padding: .7rem 0; }
+  .voci a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - .45rem) / 0 1.5px no-repeat; transition: background-size .4s var(--ease); }
+  .voci a[aria-current] { background-size: 100% 1.5px; } @media (hover: hover) { .voci a:hover { background-size: 100% 1.5px; } }
+  .tel { font-weight: 640; }
+  .apri { display: none; width: 3rem; height: 3rem; margin-right: -.75rem; position: relative; }
+  .apri i { position: absolute; left: .75rem; right: .75rem; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform .45s var(--ease); } .apri i:nth-of-type(1) { transform: translateY(-4px); } .apri i:nth-of-type(2) { transform: translateY(4px); }
+  .apri[aria-expanded='true'] i:nth-of-type(1) { transform: rotate(45deg); } .apri[aria-expanded='true'] i:nth-of-type(2) { transform: rotate(-45deg); }
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--notte); color: #fff; padding: calc(var(--nav) + 4svh) 0 calc(2.5rem + var(--sotto)); display: flex; flex-direction: column; justify-content: space-between; overflow: auto; visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .6s var(--ease-io), visibility 0s .6s; }
+  .menu:global(.su) { visibility: visible; clip-path: inset(0); transition: clip-path .6s var(--ease-io); }
+  .menu nav a { display: block; overflow: hidden; text-decoration: none; font: 620 clamp(2.75rem, min(15vw, 10svh), 5rem) / 1.08 var(--font); font-stretch: 75%; letter-spacing: -.01em; }
+  .menu nav a span { display: block; transform: translateY(110%); transition: transform .7s var(--ease); transition-delay: calc(.12s + var(--i) * .05s); } .menu:global(.su) nav a span { transform: none; }
+  .menu p { display: grid; gap: .25rem; } .menu p a { text-decoration: none; padding: .5rem 0; justify-self: start; }
+  @media (max-width: 900px) { .voci, .tel { display: none; } .apri { display: block; } }
+</style>

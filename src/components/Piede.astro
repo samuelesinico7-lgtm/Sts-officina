@@ -1,0 +1,16 @@
+---
+import { u, ANTEPRIMA } from '../lib'; import { sts, mappa } from '../data/sts'; import Logo from './Logo.astro';
+---
+<footer class="piede notte"><div class="wrap">
+  <Logo />
+  <p>{sts.nome}<br />{sts.via}, {sts.cap} {sts.citta} ({sts.prov})<br /><a href={mappa} rel="noopener" target="_blank">Apri la mappa</a></p>
+  <p><a href={`tel:${sts.telUrl}`}>{sts.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${sts.email}`}>{sts.email}</a><br />Fax {sts.fax}</p>
+  <p><a href={u('/lavorazioni/')}>Lavorazioni</a><br /><a href={u('/macchine/')}>Macchine</a><br /><a href={u('/contatti/')}>Contatti</a></p>
+  <p class="nota">P. IVA {sts.piva}. La sequenza iniziale e le immagini dei tipi di pezzo sono illustrazioni 3D, non fotografie di pezzi prodotti da S.T.S.</p>
+</div></footer>
+<style>
+  .piede { padding: 4.5rem 0 calc(2.5rem + var(--sotto)); border-top: 1px solid var(--rule); font-size: .9375rem; line-height: 1.9; }
+  .wrap { display: grid; grid-template-columns: 1.4fr 1.4fr 1.4fr 1fr; gap: 2.5rem; } .piede :global(svg) { height: 2.75rem; width: auto; } .piede a { text-decoration: none; } .piede a:hover { text-decoration: underline; }
+  .nota { grid-column: 1 / -1; color: var(--muted); line-height: 1.5; font-size: .875rem; max-width: 46rem; }
+  @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; gap: 1.75rem; } .piede a { display: inline-block; padding: .15rem 0; } }
+</style>

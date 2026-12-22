@@ -1,0 +1,15 @@
+---
+import { u } from '../../lib'; import { tipi } from '../../data/sts'; import Foto from '../Foto.astro';
+---
+<section class="tipi acciaio" data-scena="nastro" aria-labelledby="t-tipi">
+  <div class="palco">
+    <div class="wrap capo"><h2 class="t-xl" id="t-tipi" data-titolo>Cosa produciamo</h2><a class="link" href={u('/particolari/')}>Vedete tutti i particolari</a></div>
+    <ul class="nastro" data-nastro tabindex="0" aria-label="Tipi di particolare">{tipi.map((t) => <li><a href={u(`/particolari/#${t.id}`)}><Foto n={`tipo-${t.id}`} alt={t.alt} sizes="(max-width: 760px) 78vw, 34vw" /><span class="t-l">{t.b ?? t.n}</span></a></li>)}</ul>
+  </div>
+</section>
+<style>
+  .palco { padding-block: clamp(4.5rem, 9svh, 7rem) clamp(3rem, 7svh, 5rem); overflow: hidden; } .capo { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; }
+  .nastro { display: flex; gap: clamp(.5rem, 2vw, 2rem); padding: 0 var(--pad); margin-top: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; } .nastro::-webkit-scrollbar { display: none; }
+  li { flex: none; width: min(78vw, 34rem, 62svh); scroll-snap-align: start; } a { display: block; text-decoration: none; } li :global(img) { transition: transform .9s var(--ease); } li span { display: block; font-weight: 640; font-stretch: 75%; line-height: .95; } @media (hover: hover) { li a:hover :global(img) { transform: scale(1.06) rotate(-2deg); } }
+  @media (min-width: 901px) and (min-height: 560px) { :global(.mosso) .palco { height: 100svh; display: flex; flex-direction: column; justify-content: center; } :global(.mosso) .nastro { overflow: visible; width: max-content; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import '../styles/global.css'; import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import Barra from '../components/Barra.astro'; import Piede from '../components/Piede.astro'; import { u, ANTEPRIMA } from '../lib'; import { sts } from '../data/sts';
+interface Props { titolo: string; descrizione: string; noindex?: boolean; scura?: boolean }
+const { titolo, descrizione, noindex, scura } = Astro.props; const url = new URL(Astro.url.pathname, Astro.site).href;
+const org = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: sts.nome, telephone: sts.telUrl, email: sts.email, vatID: 'IT' + sts.piva, address: { '@type': 'PostalAddress', streetAddress: sts.via, postalCode: sts.cap, addressLocality: sts.citta, addressRegion: 'VI', addressCountry: 'IT' } };
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{ANTEPRIMA ? `Proposta | ${titolo}` : titolo}</title><meta name="description" content={descrizione} />
+    {ANTEPRIMA || noindex ? <meta name="robots" content="noindex,nofollow" /> : <><link rel="canonical" href={url} /><meta property="og:title" content={titolo} /><meta property="og:description" content={descrizione} /><meta property="og:image" content={new URL(u('/img/og.jpg'), Astro.site).href} /><script is:inline type="application/ld+json" set:html={JSON.stringify(org)} /></>}
+    <meta name="theme-color" content={scura ? '#0b1015' : '#f4f5f6'} /><link rel="icon" href={u('/icona.svg')} type="image/svg+xml" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <slot name="testa" />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mosso');setTimeout(function(){if(!window.__moto)document.documentElement.classList.remove('mosso')},4000)</script>
+  </head>
+  <body class:list={{ anteprima: ANTEPRIMA }}>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Barra /><main id="contenuto" tabindex="-1"><slot /></main><Piede />
+    {ANTEPRIMA && <p class="avviso">Proposta grafica, non è il sito ufficiale di S.T.S.</p>}
+    <script>import '../scripts/moto';</script>
+  </body>
+</html>

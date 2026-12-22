@@ -1,0 +1,7 @@
+export default function richiesta(el: HTMLElement) {
+  const f = el as HTMLFormElement, stato = f.querySelector('[data-stato]')!, id = new URLSearchParams(location.search).get('pezzo');
+  const scelto = id && [...f.querySelectorAll<HTMLOptionElement>('[data-id]')].find((o) => o.dataset.id === id); if (scelto) scelto.selected = true;
+  const testo = () => { const d = new FormData(f), v = (k: string) => String(d.get(k) ?? '').trim(); return ['Buongiorno,', 'chiediamo un preventivo per questo particolare.', '', ...[['Tipo di pezzo', 'pezzo'], ['Quantità', 'quantita'], ['Diametro massimo (mm)', 'diametro'], ['Materiale', 'materiale'], ['Trattamento', 'trattamento'], ['Note', 'note']].map(([n, k]) => (v(k) ? `${n}: ${v(k)}` : `${n}: da definire`)).filter((r) => r !== 'Note: da definire'), '', 'Alleghiamo il disegno.'].join('\r\n'); };
+  f.addEventListener('submit', (e) => { e.preventDefault(); location.href = `mailto:${f.dataset.a}?subject=${encodeURIComponent('Richiesta di preventivo')}&body=${encodeURIComponent(testo())}`; stato.textContent = 'Se l\'e-mail non si è aperta, copiate il testo e incollatelo nel vostro programma di posta.'; });
+  f.querySelector('[data-copia]')!.addEventListener('click', async () => { try { await navigator.clipboard.writeText(testo().replace(/\r/g, '')); stato.textContent = 'Testo copiato.'; } catch { stato.textContent = 'Il browser non permette la copia. Usate il pulsante «Apri l\'e-mail».'; } });
+}

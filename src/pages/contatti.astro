@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'; import { sts, mappa, tipi, trattamenti, rivestimenti } from '../data/sts'; import { ANTEPRIMA } from '../lib';
+---
+<Base titolo="Contatti e richiesta di preventivo | S.T.S." descrizione="Preparate la richiesta di preventivo per particolari su disegno. S.T.S., Via Cubi, 36030 Valli del Pasubio (VI), tel. 0445 630369.">
+  <section class="testa"><div class="wrap cima"><h1 class="t-xxl" data-titolo>Mandateci il disegno</h1><address><a href={`tel:${sts.telUrl}`} class="t-m">{sts.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${sts.email}`}>{sts.email}</a><p>{sts.nome}<br />{sts.via}, {sts.cap} {sts.citta} ({sts.prov})</p><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a></address></div></section>
+  <section class="acciaio sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>La richiesta</h2><p class="lead">Compilate quello che sapete già. Si apre un'e-mail pronta: aggiungete il disegno e inviate.</p>
+    <form data-scena="richiesta" data-a={ANTEPRIMA ? '' : sts.email}>
+      <label>Tipo di pezzo<select name="pezzo"><option value="">Da definire</option>{tipi.map((t) => <option value={t.n} data-id={t.id}>{t.n}</option>)}<option>Gruppo montato</option><option>Altro</option></select></label>
+      <label>Quantità<input name="quantita" type="number" min="1" inputmode="numeric" placeholder="Es. 500" /></label>
+      <label>Diametro massimo, in mm<input name="diametro" type="text" inputmode="decimal" placeholder="Es. 40" /></label>
+      <label>Materiale<input name="materiale" type="text" placeholder="Es. acciaio inox" /></label>
+      <label class="tutta">Trattamento<select name="trattamento"><option value="">Nessuno o da definire</option><optgroup label="Trattamenti termici">{trattamenti.map((t) => <option>{t}</option>)}</optgroup><optgroup label="Rivestimenti e superfici">{rivestimenti.map((t) => <option>{t}</option>)}</optgroup></select></label>
+      <label class="tutta">Note<textarea name="note" rows="4" placeholder="Tolleranze, rettifica, certificati richiesti, consegna"></textarea></label>
+      <div class="tutta azioni"><button class="btn" type="submit">Apri l'e-mail</button><button class="btn btn-linea" type="button" data-copia>Copia il testo</button></div>
+      <p class="tutta" data-stato role="status"></p>
+      <p class="tutta muted">{ANTEPRIMA ? 'In questa proposta l\'e-mail si apre senza destinatario. ' : ''}Il sito non raccoglie e non conserva i dati che scrivete qui.</p>
+      <noscript><p class="tutta">Per preparare la richiesta serve JavaScript. Potete scriverci a {sts.email}.</p></noscript>
+    </form>
+  </div></section>
+</Base>
+<style>
+  .cima { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: end; } h1 { font-size: clamp(3.75rem, 12vw, 12rem); } address { font-style: normal; display: grid; gap: .5rem; justify-items: start; } address .t-m { font-weight: 640; font-stretch: 75%; text-decoration: none; } address a { padding: .3rem 0; }
+  .lead { margin-top: 1.25rem; max-width: 36rem; } form { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gap); max-width: 64rem; } .tutta { grid-column: 1 / -1; } label { font-weight: 600; display: grid; gap: .5rem; }
+  input, select, textarea { width: 100%; min-height: 3.5rem; padding: .85rem 1rem; background: var(--carta); border: 1.5px solid #76808a; border-radius: var(--r); font-weight: 420; } textarea { resize: vertical; } ::placeholder { color: #66707a; opacity: 1; } form .azioni { margin: 0; } [data-stato]:empty { display: none; }
+  @media (max-width: 760px) { .cima, form { grid-template-columns: 1fr; } }
+</style>
