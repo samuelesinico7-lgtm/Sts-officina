@@ -47,6 +47,9 @@ import { u } from '../../lib'; import { fasi, FOTOGRAMMI } from '../../data/sts'
     :global(.mosso) video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .6s; } :global(.mosso) .pronta video { opacity: 1; }
     :global(.mosso) .apertura, :global(.mosso) .scala, :global(.mosso) .fasi li { transition: opacity .55s var(--ease), transform .7s var(--ease), visibility 0s .55s; } :global(.mosso) .fasi li { transform: translateY(1.75rem); }
     :global(.mosso) .gira .apertura { opacity: 0; visibility: hidden; transform: translateY(-1.5rem); } :global(.mosso) .gira .scala, :global(.mosso) .fasi li[data-ora] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    /* Un testo esce, poi entra l'altro: mai due sovrapposti. */
+    :global(.mosso) .fasi li { transition: opacity .18s linear, transform 0s .18s, visibility 0s .18s; } :global(.mosso) .fasi li[data-ora] { transition: opacity .45s var(--ease) .2s, transform .7s var(--ease) .2s, visibility 0s .2s; }
+    :global(.mosso) .gira .apertura { transition: opacity .25s linear, transform .3s, visibility 0s .25s; } :global(.mosso) .gira .fasi li[data-ora]:first-child { transition-delay: .3s; }
     .avvia:not([hidden]) { position: absolute; z-index: 3; left: var(--pad); top: calc(var(--nav) + 1rem); }
   }
   @keyframes sali { from { transform: translateY(108%); } } @keyframes stringi { from { font-stretch: 110%; } } @keyframes affiora { from { opacity: 0; transform: translateY(1.25rem); } } @keyframes chiarore { from { opacity: 0; } }
