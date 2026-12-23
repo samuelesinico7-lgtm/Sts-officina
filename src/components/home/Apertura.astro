@@ -1,0 +1,35 @@
+---
+import { u } from '../../lib'; import Foto from '../Foto.astro';
+const num = [['8', 'torni a controllo numerico'], ['4', 'centri di lavoro'], ['4', 'rettificatrici'], ['100–1000', 'pezzi per lotto']];
+---
+<section class="ap">
+  <div class="griglia">
+    <div class="testo">
+      <h1><span><i>Minuterie</i></span> <span><i>metalliche</i></span> <span><i>di precisione</i></span></h1>
+      <p class="lead">Tornitura, fresatura e rettifica su vostro disegno, a Valli del Pasubio.</p>
+      <div class="azioni"><a class="btn" href={u('/contatti/')}>Chiedete un preventivo</a><a class="btn btn-linea" href={u('/macchine/')}>Guardate le macchine</a></div>
+    </div>
+    <div class="foto"><Foto n="lotto-1" alt="Centinaia di rondelle d'acciaio appena tornite" sizes="(max-width: 900px) 100vw, 46vw" subito /></div>
+  </div>
+  <dl class="wrap">{num.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
+</section>
+<style>
+  .ap { padding-top: var(--nav); }
+  .griglia { display: grid; grid-template-columns: minmax(0, 1fr) 46vw; min-height: min(calc(100svh - var(--nav) - 8.5rem - var(--sotto)), 52rem); }
+  .testo { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5svh, 4rem) clamp(1.5rem, 3vw, 3.5rem) clamp(2rem, 5svh, 4rem) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
+  h1 { font-size: clamp(3.25rem, min(8.1vw, 15.5svh), 9rem); line-height: .88; } h1 span { display: block; overflow: clip; white-space: nowrap; padding-bottom: .14em; margin-bottom: -.14em; } h1 i { display: block; font-style: normal; }
+  .lead { max-width: 27rem; margin-top: clamp(1.25rem, 3.5svh, 2.25rem); }
+  .foto { position: relative; overflow: hidden; background: var(--notte); } .foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.5rem var(--gap); min-height: 8.5rem; align-items: center; padding-block: 1.5rem; } dl div { display: flex; flex-direction: column-reverse; } dd { font-weight: 640; font-stretch: 75%; font-size: clamp(2.25rem, 3.4vw, 3.5rem); line-height: 1; } dt { color: var(--muted); font-size: 1rem; margin-top: .3rem; }
+  @media (max-width: 900px) {
+    .griglia { display: block; min-height: 0; } .testo { padding: clamp(2rem, 5svh, 3rem) var(--pad) 2.25rem; } h1 { font-size: clamp(3rem, 16.4vw, 8rem); } .foto { height: clamp(20rem, 52svh, 34rem); }
+    dl { grid-template-columns: 1fr 1fr; padding-block: 2.25rem; gap: 1.75rem 1.25rem; } dd { font-size: 2.75rem; }
+  }
+  @media (max-width: 900px) and (orientation: landscape) { .griglia { display: grid; grid-template-columns: minmax(0, 1fr) 40vw; } .testo { padding-block: 1.25rem; } h1 { font-size: 7.6vw; } .lead { font-size: 1rem; margin-top: .75rem; } .azioni { margin-top: 1rem; } .btn { min-height: 2.75rem; padding: .5rem 1rem; } .foto { height: auto; min-height: 17rem; } dl { grid-template-columns: repeat(4, auto); } dd { font-size: 2rem; } dt { font-size: .875rem; } }
+  @media (max-width: 480px) { .azioni { display: grid; } .btn { justify-content: center; } }
+  /* Un solo gesto d'ingresso, poi la pagina resta ferma. */
+  :global(.mosso) h1 i { animation: sali .9s var(--ease) both; } :global(.mosso) h1 span:nth-child(2) i { animation-delay: .07s; } :global(.mosso) h1 span:nth-child(3) i { animation-delay: .14s; }
+  :global(.mosso) .lead, :global(.mosso) .azioni { animation: affiora .7s .35s var(--ease) both; } :global(.mosso) .azioni { animation-delay: .45s; }
+  :global(.mosso) .foto { animation: scopri 1.1s var(--ease-io) both; } :global(.mosso) .foto :global(img) { animation: posa 1.6s var(--ease) both; }
+  @keyframes sali { from { transform: translateY(112%); } } @keyframes affiora { from { opacity: 0; transform: translateY(1rem); } } @keyframes scopri { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } @keyframes posa { from { transform: scale(1.12); } }
+</style>

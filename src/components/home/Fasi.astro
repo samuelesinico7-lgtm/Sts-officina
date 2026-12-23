@@ -1,0 +1,24 @@
+---
+import { u } from '../../lib'; import { fasi } from '../../data/sts'; import Foto from '../Foto.astro';
+const alt: Record<string, string> = { tornitura: 'Un inserto tornisce una barra in rotazione', fresatura: 'Una fresa ricava una sede su un albero', tempra: 'Un albero arroventato durante la tempra', rettifica: 'Una mola rettifica un albero, tra le scintille', lotto: 'Un lotto di pezzi finiti, tutti uguali' };
+---
+<section class="fas notte sez" data-scena="fasi"><div class="wrap">
+  <h2 class="t-xl" data-titolo>Dalla barra al pezzo</h2>
+  <ol data-entra>{fasi.map((f, i) => (
+    <li data-aperto={i ? undefined : ''}>
+      <Foto n={`fase-${f.id}`} alt={alt[f.id]} sizes="(max-width: 900px) 92vw, 62vw" />
+      <div class="t"><h3><button type="button" aria-expanded={i ? 'false' : 'true'}>{f.n}</button></h3><p>{f.t}</p></div>
+    </li>))}</ol>
+  <a class="btn" href={u('/lavorazioni/')}>Tutte le lavorazioni</a>
+</div></section>
+<style>
+  ol { margin: clamp(2.5rem, 5vw, 5rem) 0 2.5rem; display: grid; gap: 2.5rem; }
+  li { position: relative; overflow: hidden; } li :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); } h3 { font-size: 2rem; margin-top: 1.1rem; } p { color: var(--muted); margin-top: .5rem; max-width: 26rem; } button { font: inherit; font-stretch: inherit; letter-spacing: inherit; text-align: left; pointer-events: none; }
+  @media (min-width: 901px) {
+    ol { display: flex; gap: .75rem; height: clamp(24rem, 64svh, 40rem); } li { flex: 1 1 0; min-width: 0; border-radius: var(--r); background: #11181f; transition: flex-grow .7s var(--ease); } li[data-aperto] { flex-grow: 4.6; }
+    li :global(img) { position: absolute; top: 0; left: 50%; width: 62vw; max-width: none; height: 100%; aspect-ratio: auto; transform: translateX(-50%); opacity: .62; transition: opacity .5s; } li[data-aperto] :global(img) { opacity: 1; }
+    li::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(11 16 21 / .92), rgb(11 16 21 / .5) 26%, transparent 55%); pointer-events: none; }
+    .t { position: absolute; z-index: 1; left: 1.5rem; bottom: 1.4rem; width: 26rem; } h3 { margin: 0; font-size: clamp(1.5rem, 2vw, 2rem); transition: font-size .5s var(--ease); } li[data-aperto] h3 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+    button { pointer-events: auto; } button::after { content: ''; position: absolute; inset: -60rem -60rem -3rem; } p { color: #dfe4e9; height: 3.2em; opacity: 0; transition: opacity .2s; } li[data-aperto] p { opacity: 1; transition: opacity .5s .25s; }
+  }
+</style>

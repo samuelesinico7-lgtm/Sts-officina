@@ -46,4 +46,3 @@ export const fasi = [
   { id: 'rettifica', n: 'Rettifica', f: 94, t: 'Esterni, interni e senza centri. Poi la lappatura dei fori, da 1,5 a 101,6 mm.' },
   { id: 'lotto', n: 'Lotto', f: 116, t: 'Produciamo serie piccole e medie, in base alle caratteristiche del particolare.' },
 ];
-export const FOTOGRAMMI = 144;

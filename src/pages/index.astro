@@ -1,8 +1,9 @@
 ---
-import Base from '../layouts/Base.astro'; import Sequenza from '../components/home/Sequenza.astro'; import Disegno from '../components/home/Disegno.astro'; import Carte from '../components/home/Carte.astro'; import Tipi from '../components/home/Tipi.astro'; import Diametro from '../components/Diametro.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib'; import { settori } from '../data/sts';
+import Base from '../layouts/Base.astro'; import Apertura from '../components/home/Apertura.astro'; import Fasi from '../components/home/Fasi.astro'; import Disegno from '../components/home/Disegno.astro'; import Carte from '../components/home/Carte.astro'; import Tipi from '../components/home/Tipi.astro'; import Diametro from '../components/Diametro.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib'; import { settori } from '../data/sts';
 ---
-<Base scura titolo="S.T.S. | Minuterie metalliche di precisione, Valli del Pasubio (VI)" descrizione="Tornitura, fresatura e rettifica di minuterie metalliche di precisione e gruppi montati, su disegno del cliente. Lotti da 100 a 1000 pezzi.">
-  <Sequenza />
+<Base titolo="S.T.S. | Minuterie metalliche di precisione, Valli del Pasubio (VI)" descrizione="Tornitura, fresatura e rettifica di minuterie metalliche di precisione e gruppi montati, su disegno del cliente. Lotti da 100 a 1000 pezzi.">
+  <Apertura />
+  <Fasi />
   <Disegno />
   <Tipi />
   <Diametro />

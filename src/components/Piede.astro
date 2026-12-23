@@ -6,7 +6,7 @@ import { u, ANTEPRIMA } from '../lib'; import { sts, mappa } from '../data/sts';
   <p>{sts.nome}<br />{sts.via}, {sts.cap} {sts.citta} ({sts.prov})<br /><a href={mappa} rel="noopener" target="_blank">Apri la mappa</a></p>
   <p><a href={`tel:${sts.telUrl}`}>{sts.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${sts.email}`}>{sts.email}</a><br />Fax {sts.fax}</p>
   <p><a href={u('/lavorazioni/')}>Lavorazioni</a><br /><a href={u('/macchine/')}>Macchine</a><br /><a href={u('/contatti/')}>Contatti</a></p>
-  <p class="nota">P. IVA {sts.piva}. La sequenza iniziale e le immagini dei tipi di pezzo sono illustrazioni 3D, non fotografie di pezzi prodotti da S.T.S. Le misure sul disegno della home sono un esempio.</p>
+  <p class="nota">P. IVA {sts.piva}. Le immagini delle lavorazioni e dei tipi di pezzo sono illustrazioni 3D, non fotografie di pezzi prodotti da S.T.S. Le misure sul disegno della home sono un esempio.</p>
 </div></footer>
 <style>
   .piede { padding: 4.5rem 0 calc(2.5rem + var(--sotto)); border-top: 1px solid var(--rule); font-size: .9375rem; line-height: 1.9; }
