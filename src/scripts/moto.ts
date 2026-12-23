@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import './barra';
+import './fluido';
 
 declare global { interface Window { __moto?: boolean } }
 window.__moto = true;
